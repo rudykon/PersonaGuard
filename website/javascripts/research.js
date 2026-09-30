@@ -84,7 +84,7 @@
       const value = research?.metrics?.[node.dataset.number];
       if (value !== undefined) node.textContent = value;
     });
-    document.querySelector('[role=tablist]')?.setAttribute('aria-label', language === 'zh' ? '已有审查示例' : 'Recorded review examples');
+    document.querySelector('.case-tabs[role=tablist]')?.setAttribute('aria-label', language === 'zh' ? '已有审查示例' : 'Recorded review examples');
     clearTimeout(copyTimer);
     if (document.getElementById('copy-status')) document.getElementById('copy-status').textContent = '';
     renderCase();
@@ -131,7 +131,49 @@
     copyTimer = setTimeout(() => { label.textContent = language === 'zh' ? '复制命令' : 'Copy commands'; }, 3500);
   });
 
+  // These teaching scenarios illustrate evidence questions; they do not run
+  // the formal audit engine or represent additional experimental results.
+  function initializeDailyScenes() {
+    const tabs = [...document.querySelectorAll('[data-daily-scene]')];
+    if (!tabs.length) return;
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    function selectScene(index) {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+        panels[i].querySelector('.daily-response').hidden = true;
+        panels[i].querySelectorAll('[data-daily-choice]').forEach(button => button.setAttribute('aria-pressed', 'false'));
+      });
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectScene(index));
+      tab.addEventListener('keydown', event => {
+        let next;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = tabs.length - 1;
+        if (next === undefined) return;
+        event.preventDefault();
+        selectScene(next);
+        tabs[next].focus();
+      });
+      const panel = panels[index];
+      panel.querySelector('.daily-choices').hidden = false;
+      const choices = [...panel.querySelectorAll('[data-daily-choice]')];
+      choices.forEach(button => button.addEventListener('click', () => {
+        choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+        panel.querySelectorAll('[data-daily-heading]').forEach(heading => {
+          heading.hidden = heading.dataset.dailyHeading !== button.dataset.dailyChoice;
+        });
+        panel.querySelector('.daily-response').hidden = false;
+      }));
+    });
+  }
+
   setLanguage(document.documentElement.lang.startsWith('zh') ? 'zh' : 'en');
+  initializeDailyScenes();
   if (research && copy) document.documentElement.classList.add('js-ready');
   // Preserve detailed bookmarks from the original single-page site.
   if (document.querySelector('.home-hero')) {

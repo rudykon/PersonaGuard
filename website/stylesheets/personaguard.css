@@ -100,6 +100,34 @@ a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visib
 .hero-proof { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.2rem; }
 .hero-proof span { padding: .28rem .56rem; border: 1px solid var(--pg-border); border-radius: 2rem; background: var(--pg-surface); color: var(--pg-muted); font-size: .59rem; font-weight: 600; }
 .system-card { padding: 1.1rem; border: 1px solid var(--pg-border); border-radius: 1rem; background: var(--pg-surface); box-shadow: 10px 14px 0 -5px rgb(117 107 177 / 9%), var(--pg-shadow); transform: rotate(1deg); }
+/* Everyday scenarios use the same research-card palette and type scale. */
+.daily-card { transform: none; }
+.daily-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; padding: .2rem; margin: .85rem 0 1rem; border: 1px solid var(--pg-border); border-radius: .5rem; background: var(--pg-bg); }
+.daily-tabs button, .daily-choices button { min-width: 0; min-height: 2.2rem; padding: .45rem .3rem; border: 1px solid transparent; border-radius: .35rem; color: var(--pg-muted); font: inherit; font-size: .65rem; line-height: 1.4; font-weight: 600; cursor: pointer; overflow-wrap: break-word; }
+.daily-tabs button:hover { color: var(--pg-accent); background: var(--pg-soft); }
+.daily-tabs [aria-selected="true"] { color: var(--pg-accent); border-color: var(--pg-border); background: var(--pg-surface); box-shadow: 0 2px 5px rgb(23 43 77 / 7%); }
+.md-typeset .daily-title { margin: 0 0 .4rem; font-size: 1.02rem; font-weight: 700; line-height: 1.35; letter-spacing: -.025em; }
+.md-typeset .daily-context { margin: 0 0 .8rem; color: var(--pg-muted); font-size: .73rem; }
+.daily-observation > span, .daily-proposal > span { display: block; color: var(--pg-muted); font-size: .54rem; font-weight: 700; letter-spacing: .025em; }
+.md-typeset .daily-observation p, .md-typeset .daily-proposal p { margin: .2rem 0 0; font-size: .73rem; line-height: 1.65; }
+.daily-observation { padding: 0 0 .7rem; }
+.daily-proposal { padding: .7rem .8rem; border: 1px solid var(--pg-border); border-left: 3px solid var(--pg-accent); border-radius: .4rem; background: var(--pg-soft); }
+.md-typeset .daily-question { margin: .95rem 0 .55rem; font-size: .76rem; line-height: 1.6; font-weight: 700; }
+.daily-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+.daily-choices button { color: var(--pg-text); border-color: var(--pg-border); background: var(--pg-surface); }
+.daily-choices button:hover, .daily-choices [aria-pressed="true"] { color: var(--pg-accent); border-color: var(--pg-accent); background: var(--pg-soft); }
+.daily-response { margin-top: .85rem; padding-top: .75rem; border-top: 1px solid var(--pg-border); }
+.daily-feedback-title { display: block; color: var(--pg-accent); font-size: .74rem; line-height: 1.5; }
+.md-typeset .daily-response p { margin: .4rem 0 .65rem; color: var(--pg-muted); font-size: .72rem; line-height: 1.7; }
+.daily-response .decision-callout { margin: 0; align-items: flex-start; }
+.daily-response .decision-callout strong { font-size: .7rem; line-height: 1.6; }
+.daily-response .decision-callout div span { font-size: .57rem; }
+.daily-footer { margin-top: 1rem; padding-top: .65rem; border-top: 1px solid var(--pg-border); flex-wrap: wrap; font-size: .55rem; }
+@media (max-width: 46rem) {
+  .daily-choices { grid-template-columns: 1fr; }
+  .daily-choices button { min-height: 2.3rem; padding: .5rem; }
+  .daily-tabs button { min-height: 2.3rem; }
+}
 .system-card-header, .system-card-footer { display: flex; align-items: center; justify-content: space-between; gap: .5rem; color: var(--pg-muted); font-size: .52rem; font-weight: 700; }
 .status-dot { display: flex; align-items: center; gap: .4rem; color: var(--pg-teal); }
 .signal-caption { margin: 1.1rem 0 .65rem; }

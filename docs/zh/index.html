@@ -1152,20 +1152,79 @@
 </div>
 <div class="hero-proof"><span data-en="5 public rules" data-zh="5 条公开规则">5 条公开规则</span><span data-en="4 worked cases" data-zh="4 个工作案例">4 个工作案例</span><span data-en="Runs in your browser" data-zh="在浏览器本地运行">在浏览器本地运行</span></div>
 </div>
-<div class="hero-visual">
-<div class="system-card">
-<div class="system-card-header"><span class="status-dot" data-en="A personalization review" data-zh="一次个性化审查">一次个性化审查</span><span>MER-PS</span></div>
-<div class="signal-caption"><strong data-en="Does alignment mean understanding?" data-zh="记录对齐了，就更懂你了吗？">记录对齐了，就更懂你了吗？</strong><span data-en="Illustrative report timing" data-zh="报告时间差示意">报告时间差示意</span></div>
-<svg aria-label="个人报告与参考报告的时间偏移示意，非实验数据。" class="hero-wave" data-label-en="Schematic personal and reference report curves, offset in time; not experimental data." data-label-zh="个人报告与参考报告的时间偏移示意，非实验数据。" role="img" viewbox="0 0 480 142">
-<g opacity=".09" stroke="currentColor"><path d="M0 28H480M0 57H480M0 86H480M0 115H480M60 0V142M120 0V142M180 0V142M240 0V142M300 0V142M360 0V142M420 0V142"></path></g>
-<path d="M12 87C44 87 43 36 77 36S111 113 147 103 171 42 207 42 235 107 269 96 299 30 333 30 368 94 400 83 438 53 468 62" fill="none" stroke="#3d6fb6" stroke-linecap="round" stroke-width="3"></path>
-<path d="M12 94C62 100 65 45 99 45S133 122 169 112 193 51 229 51 257 116 291 105 321 39 355 39 390 103 422 92 450 61 468 71" fill="none" stroke="#8274b9" stroke-dasharray="7 5" stroke-linecap="round" stroke-width="3"></path>
-</svg>
-<div class="signal-legend"><span class="legend-reference" data-en="Reference report" data-zh="参考报告">参考报告</span><span class="legend-personal" data-en="Personal report" data-zh="个人报告">个人报告</span></div>
-<div class="review-chain"><span data-en="Proposed use" data-zh="拟议用途">拟议用途</span><b aria-hidden="true">→</b><span data-en="Evidence" data-zh="证据">证据</span><b aria-hidden="true">→</b><strong data-en="Next step" data-zh="下一步">下一步</strong></div>
-<div class="review-record"><div><span data-en="CASE" data-zh="案例">案例</span><strong data-en="Personal timing correction" data-zh="个人时间校正">个人时间校正</strong></div><div><span data-en="EVIDENCE" data-zh="证据">证据</span><strong data-en="Proxy improvement only" data-zh="仅有代理指标改善">仅有代理指标改善</strong></div></div>
-<div class="decision-callout"><span class="rule-badge">R3</span><div><strong data-en="First, a user study in context" data-zh="先开展情境内用户研究">先开展情境内用户研究</strong><span data-en="Recorded decision · signed calibration case" data-zh="已有判定 · 有符号时间校准案例">已有判定 · 有符号时间校准案例</span></div><span aria-hidden="true">↗</span></div>
-<div class="system-card-footer"><span data-en="Inspect the evidence" data-zh="核查证据">核查证据</span><span data-en="Keep the boundary visible" data-zh="明确使用边界">明确使用边界</span></div>
+<div class="hero-visual" id="daily-scenarios">
+<div class="system-card daily-card">
+<div class="system-card-header"><span class="status-dot" data-en="Try an everyday scenario" data-zh="试试日常场景">试试日常场景</span><span data-en="Illustrative" data-zh="情境示意">情境示意</span></div>
+<div aria-label="日常个性化场景" class="daily-tabs" data-label-en="Everyday personalization scenarios" data-label-zh="日常个性化场景" role="tablist">
+<button aria-controls="daily-panel-learning" aria-selected="true" data-daily-scene="learning" data-en="Learning" data-zh="学习助手" id="daily-tab-learning" role="tab" tabindex="0" type="button">学习助手</button>
+<button aria-controls="daily-panel-videos" aria-selected="false" data-daily-scene="videos" data-en="Videos" data-zh="视频推荐" id="daily-tab-videos" role="tab" tabindex="-1" type="button">视频推荐</button>
+<button aria-controls="daily-panel-reminders" aria-selected="false" data-daily-scene="reminders" data-en="Reminders" data-zh="作息提醒" id="daily-tab-reminders" role="tab" tabindex="-1" type="button">作息提醒</button>
+</div>
+<div aria-labelledby="daily-tab-learning" class="daily-panel" id="daily-panel-learning" role="tabpanel" tabindex="0">
+<p class="daily-title" data-en="Short answers, every time?" data-zh="以后都只给短答案？">以后都只给短答案？</p>
+<p class="daily-context" data-en="You ask AI to explain a math problem." data-zh="晚上，你请 AI 解释一道数学题。">晚上，你请 AI 解释一道数学题。</p>
+<div class="daily-observation"><span data-en="AI noticed" data-zh="AI 观察到">AI 观察到</span><p data-en="You skipped long explanations a few times." data-zh="你最近几次都跳过了长篇解释。">你最近几次都跳过了长篇解释。</p></div>
+<div class="daily-proposal"><span data-en="AI proposes" data-zh="AI 想这样做">AI 想这样做</span><p data-en="“I’ll only give you short answers from now on.”" data-zh="“以后只给你简短答案。”">“以后只给你简短答案。”</p></div>
+<p class="daily-question" data-en="Does skipping an explanation mean you never need one?" data-zh="跳过长解释，等于一直不需要详细讲解吗？" id="daily-question-learning">跳过长解释，等于一直不需要详细讲解吗？</p>
+<div aria-labelledby="daily-question-learning" class="daily-choices" hidden="" role="group">
+<button aria-pressed="false" data-daily-choice="now" data-en="Personalize now" data-zh="现在就调整" type="button">现在就调整</button>
+<button aria-pressed="false" data-daily-choice="evidence" data-en="Check evidence first" data-zh="先看看证据" type="button">先看看证据</button>
+<button aria-pressed="false" data-daily-choice="keep" data-en="Keep it as it is" data-zh="先保持原样" type="button">先保持原样</button>
+</div>
+<div aria-atomic="true" aria-live="polite" class="daily-feedback" role="status">
+<div class="daily-response" hidden="">
+<strong class="daily-feedback-title" data-daily-heading="now" data-en="What is missing before changing it?" data-zh="调整前，还缺什么？" hidden="">调整前，还缺什么？</strong>
+<strong class="daily-feedback-title" data-daily-heading="evidence" data-en="The key is the evidence." data-zh="关键在证据。" hidden="">关键在证据。</strong>
+<strong class="daily-feedback-title" data-daily-heading="keep" data-en="When should we reconsider?" data-zh="什么时候值得重新考虑？" hidden="">什么时候值得重新考虑？</strong>
+<p data-en="You may have been in a hurry. A few actions do not establish a lasting learning preference." data-zh="可能只是那几次赶时间。几次行为，不足以成为长期的学习偏好。">可能只是那几次赶时间。几次行为，不足以成为长期的学习偏好。</p>
+<div class="decision-callout"><span class="rule-badge">R1</span><div><strong data-en="Let you choose how much detail you need this time." data-zh="先保留选择，让你决定这次需要多详细。">先保留选择，让你决定这次需要多详细。</strong><span data-en="Limit the interpretation" data-zh="限定解释范围">限定解释范围</span></div></div>
+</div>
+</div>
+</div>
+<div aria-labelledby="daily-tab-videos" class="daily-panel" hidden="" id="daily-panel-videos" role="tabpanel" tabindex="0">
+<p class="daily-title" data-en="More watch time. Better for you?" data-zh="看得更久，就更好吗？">看得更久，就更好吗？</p>
+<p class="daily-context" data-en="Over the weekend, you watch several lighthearted videos." data-zh="周末，你连续看了几段轻松的视频。">周末，你连续看了几段轻松的视频。</p>
+<div class="daily-observation"><span data-en="AI noticed" data-zh="AI 观察到">AI 观察到</span><p data-en="You spend longer on lighthearted content." data-zh="你停留在轻松内容上的时间更长。">你停留在轻松内容上的时间更长。</p></div>
+<div class="daily-proposal"><span data-en="AI proposes" data-zh="AI 想这样做">AI 想这样做</span><p data-en="“I’ll reduce serious content and recommend lighter videos.”" data-zh="“以后少推荐严肃内容，多推荐轻松视频。”">“以后少推荐严肃内容，多推荐轻松视频。”</p></div>
+<p class="daily-question" data-en="Is longer viewing enough to justify changing your feed?" data-zh="看得更久，就能据此改变你的推荐吗？" id="daily-question-videos">看得更久，就能据此改变你的推荐吗？</p>
+<div aria-labelledby="daily-question-videos" class="daily-choices" hidden="" role="group">
+<button aria-pressed="false" data-daily-choice="now" data-en="Personalize now" data-zh="现在就调整" type="button">现在就调整</button>
+<button aria-pressed="false" data-daily-choice="evidence" data-en="Check evidence first" data-zh="先看看证据" type="button">先看看证据</button>
+<button aria-pressed="false" data-daily-choice="keep" data-en="Keep it as it is" data-zh="先保持原样" type="button">先保持原样</button>
+</div>
+<div aria-atomic="true" aria-live="polite" class="daily-feedback" role="status">
+<div class="daily-response" hidden="">
+<strong class="daily-feedback-title" data-daily-heading="now" data-en="What is missing before changing it?" data-zh="调整前，还缺什么？" hidden="">调整前，还缺什么？</strong>
+<strong class="daily-feedback-title" data-daily-heading="evidence" data-en="The key is the evidence." data-zh="关键在证据。" hidden="">关键在证据。</strong>
+<strong class="daily-feedback-title" data-daily-heading="keep" data-en="When should we reconsider?" data-zh="什么时候值得重新考虑？" hidden="">什么时候值得重新考虑？</strong>
+<p data-en="Watch time is one metric. It does not show whether you are more satisfied or miss content you wanted to see." data-zh="观看时长只是一个指标。你是否更满意、是否错过想看的内容，还需要直接验证。">观看时长只是一个指标。你是否更满意、是否错过想看的内容，还需要直接验证。</p>
+<div class="decision-callout"><span class="rule-badge">R3</span><div><strong data-en="Compare satisfaction in real use and keep a way to restore the feed." data-zh="先在真实使用中比较满意度，并提供恢复原推荐的入口。">先在真实使用中比较满意度，并提供恢复原推荐的入口。</strong><span data-en="Test benefit in use" data-zh="验证用户收益">验证用户收益</span></div></div>
+</div>
+</div>
+</div>
+<div aria-labelledby="daily-tab-reminders" class="daily-panel" hidden="" id="daily-panel-reminders" role="tabpanel" tabindex="0">
+<p class="daily-title" data-en="The same routine, away from home?" data-zh="出差了，还照旧提醒？">出差了，还照旧提醒？</p>
+<p class="daily-context" data-en="A reminder assistant learns your usual rest time this week." data-zh="提醒助手从这周的记录中，学会了你通常几点休息。">提醒助手从这周的记录中，学会了你通常几点休息。</p>
+<div class="daily-observation"><span data-en="AI noticed" data-zh="AI 观察到">AI 观察到</span><p data-en="The reminders fit your current routine." data-zh="这周的提醒符合你的日常作息。">这周的提醒符合你的日常作息。</p></div>
+<div class="daily-proposal"><span data-en="AI proposes" data-zh="AI 想这样做">AI 想这样做</span><p data-en="“I’ll keep this profile and use it when you travel, too.”" data-zh="“我会保存作息画像，出差时也照常提醒。”">“我会保存作息画像，出差时也照常提醒。”</p></div>
+<p class="daily-question" data-en="Does what works this week still work in a new setting?" data-zh="这周有效的习惯，换个环境还适用吗？" id="daily-question-reminders">这周有效的习惯，换个环境还适用吗？</p>
+<div aria-labelledby="daily-question-reminders" class="daily-choices" hidden="" role="group">
+<button aria-pressed="false" data-daily-choice="now" data-en="Personalize now" data-zh="现在就调整" type="button">现在就调整</button>
+<button aria-pressed="false" data-daily-choice="evidence" data-en="Check evidence first" data-zh="先看看证据" type="button">先看看证据</button>
+<button aria-pressed="false" data-daily-choice="keep" data-en="Keep it as it is" data-zh="先保持原样" type="button">先保持原样</button>
+</div>
+<div aria-atomic="true" aria-live="polite" class="daily-feedback" role="status">
+<div class="daily-response" hidden="">
+<strong class="daily-feedback-title" data-daily-heading="now" data-en="What is missing before changing it?" data-zh="调整前，还缺什么？" hidden="">调整前，还缺什么？</strong>
+<strong class="daily-feedback-title" data-daily-heading="evidence" data-en="The key is the evidence." data-zh="关键在证据。" hidden="">关键在证据。</strong>
+<strong class="daily-feedback-title" data-daily-heading="keep" data-en="When should we reconsider?" data-zh="什么时候值得重新考虑？" hidden="">什么时候值得重新考虑？</strong>
+<p data-en="Time zones, work, and daily life can change. A useful profile today may not stay valid later or elsewhere." data-zh="时区、工作节奏和生活变化，都可能让旧画像失效。这周有效，不等于以后一直适用。">时区、工作节奏和生活变化，都可能让旧画像失效。这周有效，不等于以后一直适用。</p>
+<div class="decision-callout"><span class="rule-badge">R4</span><div><strong data-en="Check stability over time and across settings before storing and reusing it." data-zh="先验证跨时间、跨场景的适用性，再考虑长期保存和迁移。">先验证跨时间、跨场景的适用性，再考虑长期保存和迁移。</strong><span data-en="Review long-term reuse" data-zh="审查长期复用">审查长期复用</span></div></div>
+</div>
+</div>
+</div>
+<div class="system-card-footer daily-footer"><span data-en="Examples, not study results" data-zh="情境示意，非实验结果">情境示意，非实验结果</span><a data-page="method/" href="method/"><span data-en="How PersonaGuard reviews →" data-zh="PersonaGuard 如何审查 →">PersonaGuard 如何审查 →</span></a></div>
+<noscript><p class="scope-note"><span data-en="A few actions do not establish a lasting preference. Enable JavaScript to switch scenarios and explore the evidence." data-zh="几次行为不足以证明长期偏好。启用 JavaScript 可切换场景、选择行动并查看证据问题。">几次行为不足以证明长期偏好。启用 JavaScript 可切换场景、选择行动并查看证据问题。</span></p></noscript>
 </div>
 </div>
 </section>
